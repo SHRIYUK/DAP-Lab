@@ -1,0 +1,55 @@
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy import stats
+
+data = np.random.normal(50, 15, 500)
+
+plt.figure(figsize=(10, 6))
+plt.hist(data, bins=20, edgecolor='black', alpha=0.7)
+plt.title('Histogram of Dataset')
+plt.xlabel('Value')
+plt.ylabel('Frequency')
+plt.grid(True, alpha=0.3)
+plt.show()
+
+mean = np.mean(data)
+median = np.median(data)
+std_dev = np.std(data)
+skewness = stats.skew(data)
+kurtosis = stats.kurtosis(data)
+
+print(f"Mean: {mean:.2f}")
+print(f"Median: {median:.2f}")
+print(f"Standard Deviation: {std_dev:.2f}")
+print(f"Skewness: {skewness:.2f}")
+print(f"Kurtosis: {kurtosis:.2f}")
+
+if abs(skewness) < 0.5:
+    skewness_desc = "approximately symmetric"
+elif skewness > 0.5:
+    skewness_desc = "right-skewed"
+else:
+    skewness_desc = "left-skewed"
+
+if kurtosis < 3:
+    kurtosis_desc = "platykurtic (flat)"
+elif kurtosis > 3:
+    kurtosis_desc = "leptokurtic (peaked)"
+else:
+    kurtosis_desc = "mesokurtic (normal)"
+
+print(f"\nThe distribution appears to be {skewness_desc} and {kurtosis_desc}.")
+
+if mean > median:
+    print("The mean is greater than the median, confirming right skewness.")
+elif mean < median:
+    print("The mean is less than the median, confirming left skewness.")
+else:
+    print("The mean equals the median, consistent with a symmetric distribution.")
+
+if std_dev < 10:
+    print("The data has low variability.")
+elif std_dev > 20:
+    print("The data has high variability.")
+else:
+    print("The data has moderate variability.")
